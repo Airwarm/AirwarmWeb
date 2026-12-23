@@ -481,9 +481,10 @@ var AIRWARM_TRIAGE_CONFIG = {
         "pipe sizing on survey."
     },
     epcStatus: {
-      no: "No valid, in-date EPC. Boiler Upgrade Scheme grant funding requires " +
-        "one, and Airwarm does not arrange or broker EPCs — raise at first " +
-        "contact rather than partway through the review.",
+      no: "No valid, in-date EPC. This does not automatically rule out BUS " +
+        "funding. Check alternative evidence with Ample, including recent " +
+        "fuel or utility records and photos of the existing heating system. " +
+        "Airwarm does not arrange or broker EPCs.",
       dontKnow: "EPC status unknown — check the public register for the address " +
         "before starting the desktop review.",
       yes: "Customer reports a valid, in-date EPC — confirm against the public " +
@@ -1027,7 +1028,7 @@ var AIRWARM_TRIAGE_CONFIG = {
       autocomplete: "email", required: true },
     { id: "enqPhone", label: "Telephone number", type: "tel",
       autocomplete: "tel", required: true,
-      hint: "For arranging a survey, or if we need to clarify something later." }
+      hint: "We reply by email first. We use your number only if a call is needed to arrange a survey or clarify something." }
   ];
 
   /* Property facts for the Desktop Review, added September 2026 (SEPT-001).
@@ -1422,13 +1423,16 @@ var AIRWARM_TRIAGE_CONFIG = {
       body: JSON.stringify(payload)
     }).then(function (response) {
       if (!response.ok) { throw new Error("HTTP " + response.status); }
+      return response.json();
+    }).then(function (result) {
+      if (!result || result.ok !== true) { throw new Error("Enquiry not accepted"); }
       showEnquirySent(formEl, reference);
     }).catch(function () {
       /* Never lose the enquiry silently. The person has typed their details
          and is entitled to know it did not arrive, plus a route that works. */
       submitBtn.disabled = false;
       submitBtn.textContent = "Send this to Airwarm";
-      errorEl.innerHTML = "That did not send, and we would rather tell you " +
+      errorEl.innerHTML = "We could not confirm that your enquiry was received, and we would rather tell you " +
         "than pretend. Please try again, or e-mail " +
         '<a href="mailto:hello@airwarm.co.uk">hello@airwarm.co.uk</a> or ' +
         'call <a href="tel:+441274947197">01274 947 197</a> ' +

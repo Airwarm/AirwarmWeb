@@ -10,14 +10,14 @@
 
   <url>
     <loc>https://airwarm.co.uk/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://airwarm.co.uk/home-energy-assessment/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -31,7 +31,7 @@
 
   <url>
     <loc>https://airwarm.co.uk/how-it-works/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -45,7 +45,7 @@
 
   <url>
     <loc>https://airwarm.co.uk/heat-pump-installation/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -73,7 +73,7 @@
 
   <url>
     <loc>https://airwarm.co.uk/about/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -83,13 +83,6 @@
     <lastmod>2026-09-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://airwarm.co.uk/installation-terms/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
   </url>
 
   <!-- The eleven advice articles. These are full guides, not stubs, so they
@@ -126,14 +119,14 @@
 
   <url>
     <loc>https://airwarm.co.uk/advice/weather-compensation/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://airwarm.co.uk/advice/what-determines-running-costs/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -147,7 +140,7 @@
 
   <url>
     <loc>https://airwarm.co.uk/advice/grants-and-funding/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -161,21 +154,21 @@
 
   <url>
     <loc>https://airwarm.co.uk/advice/servicing-and-maintenance/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://airwarm.co.uk/advice/common-faults/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://airwarm.co.uk/contact/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -196,7 +189,7 @@
 
   <url>
     <loc>https://airwarm.co.uk/terms/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
   </url>

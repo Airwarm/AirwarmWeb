@@ -13,10 +13,10 @@
   window['ga-disable-' + id] = choice !== 'granted';
   window.gtag('consent', 'default', {analytics_storage: choice, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
   function enable() {
-    if (loaded) return;
-    loaded = true;
     window['ga-disable-' + id] = false;
     window.gtag('consent', 'update', {analytics_storage: 'granted'});
+    if (loaded) return;
+    loaded = true;
     window.gtag('js', new Date());
     // Exclude URL query strings and referrers, and do not collect form values.
     window.gtag('config', id, {send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 15552000, cookie_update: false});
