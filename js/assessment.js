@@ -1527,7 +1527,14 @@ var AIRWARM_TRIAGE_CONFIG = {
        still on /contact/ and in the footer of this page — they are simply not
        competing with the form at this point in the journey.
 
-       Do not add a mailto or a tel: link back into this function. */
+       The sole exception is a discreet email link for AMBER, where there
+       is no Desktop Review form or competing CTA. */
+
+    if (isAmber) {
+      html += '<p class="aw-small">If you believe we have misunderstood your ' +
+        'circumstances, you are welcome to <a href="mailto:hello@airwarm.co.uk">' +
+        'email us</a>.</p>';
+    }
 
     html += '<p class="aw-small" style="margin-top:24px">This result is an ' +
       "indicative first step produced from your answers. It is not a " +
