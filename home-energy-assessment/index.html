@@ -41,6 +41,32 @@
 
   <!-- One stylesheet for the whole site. Colours live at the top of it. -->
   <link rel="stylesheet" href="../css/airwarm.css?v=20261031-slim">
+  <style>
+    /* A compact, page-specific preview of the assessment journey. */
+    .aw-result-preview { margin-bottom: 32px; }
+    .aw-result-preview__heading { margin: 0 0 6px; font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
+    .aw-result-preview__intro { margin: 0 0 18px; color: var(--airwarm-grey); }
+    .aw-result-preview__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
+    .aw-result-preview__card { position: relative; background: var(--airwarm-white); border: 1px solid rgba(1,15,35,.13); border-top: 3px solid var(--preview-accent); border-radius: 14px; padding: 17px 18px; box-shadow: 0 8px 25px rgba(1,15,35,.055); min-width: 0; }
+    .aw-result-preview__card--green { --preview-accent: var(--airwarm-green); }
+    .aw-result-preview__card--blue { --preview-accent: var(--airwarm-blue); }
+    .aw-result-preview__card--amber { --preview-accent: var(--airwarm-orange); }
+    .aw-result-preview__label { display: flex; align-items: center; gap: 8px; margin: 0 0 5px; color: var(--airwarm-navy); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .aw-result-preview__label::before { content: ""; flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--preview-accent); }
+    .aw-result-preview__card h3 { margin: 0 0 7px; font-size: 1.05rem; line-height: 1.35; color: var(--airwarm-navy); }
+    .aw-result-preview__card p:last-child { margin: 0; font-size: .875rem; line-height: 1.5; }
+    .aw-result-preview__note { margin: 13px 0 0; font-size: .82rem; color: var(--airwarm-grey); }
+    @media (max-width: 700px) {
+      .aw-result-preview { margin-bottom: 23px; }
+      .aw-result-preview__grid { grid-template-columns: 1fr; gap: 9px; }
+      .aw-result-preview__card { border-top: 1px solid rgba(1,15,35,.13); border-left: 3px solid var(--preview-accent); border-radius: 10px; padding: 11px 14px; }
+      .aw-result-preview__card h3 { margin-bottom: 3px; font-size: 1rem; }
+      .aw-result-preview__label { margin-bottom: 2px; }
+    }
+    @supports selector(:has(*)) {
+      .aw-page-compact:not(:has(#aw-stage-1.is-active)) .aw-result-preview { display: none; }
+    }
+  </style>
 </head>
 <body>
 
@@ -121,6 +147,28 @@
       <section class="aw-hero aw-hero-pattern"><div class="aw-wrap"><span class="aw-positioning">Air Source Heat Pumps &bull; West Yorkshire</span><h1>Check your home</h1><p class="aw-hero__support">About five minutes. No photographs or measurements needed; choose “not sure” where offered if you do not know.</p><p class="aw-small" style="margin-top:20px">Initial suitability guidance. Installations from April 2027; reviews, surveys and design available now.</p></div></section>
 
       <section class="aw-section aw-section--tight">
+        <div class="aw-wrap aw-result-preview" aria-labelledby="aw-preview-heading" role="region">
+          <h2 class="aw-result-preview__heading" id="aw-preview-heading">Know what to expect</h2>
+          <p class="aw-result-preview__intro">Your assessment gives you one of three results, with a clear next step.</p>
+          <ul class="aw-result-preview__grid">
+            <li class="aw-result-preview__card aw-result-preview__card--green">
+              <p class="aw-result-preview__label">Green</p>
+              <h3>Likely suitable</h3>
+              <p>Good indicators. You can request a written Desktop Review of your property.</p>
+            </li>
+            <li class="aw-result-preview__card aw-result-preview__card--blue">
+              <p class="aw-result-preview__label">Blue</p>
+              <h3>Needs a closer look</h3>
+              <p>We'll explain what needs checking. You can still request a Desktop Review.</p>
+            </li>
+            <li class="aw-result-preview__card aw-result-preview__card--amber">
+              <p class="aw-result-preview__label">Amber</p>
+              <h3>Potentially unsuitable</h3>
+              <p>We'll explain the concerns. If you need clarification, you can email us with your answers.</p>
+            </li>
+          </ul>
+          <p class="aw-result-preview__note">An initial indication, not a final engineering decision.</p>
+        </div>
         <div class="aw-wrap aw-split">
           <div>
 
