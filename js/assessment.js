@@ -11,8 +11,9 @@
       There is exactly ONE network request in this file, and it only happens
       when someone fills in the enquiry form after their result and ticks the
       consent box. Everything about that is at the WIRE-UP POINT near the
-      bottom of this file. If you are adding a second place that transmits,
-      stop: put it there instead, or the privacy policy stops being true.
+      bottom of this file. AMBER visitors can instead open an editable draft
+      in their own email app or copy it. The site does not send that draft;
+      it reaches Airwarm only if the visitor chooses to send it themselves.
 
       The form does not appear at all unless ENQUIRY_ENDPOINT below is set.
       That is the safety catch — an unconfigured deployment cannot collect
@@ -1478,6 +1479,34 @@ var AIRWARM_TRIAGE_CONFIG = {
     return items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
   }
 
+  /* An amber visitor can request a human clarification without retyping
+     their assessment. The transcript is built on-device from the current
+     questions and answers, never sent automatically. The copyable version
+     also works if the visitor has no default email app or its mailto
+     handler truncates long messages. */
+  function buildAmberEmail(result) {
+    var lines = [
+      "Hello Airwarm,",
+      "",
+      "Could you help me understand my Home Energy Assessment result?",
+      "",
+      "Result: " + AIRWARM_TRIAGE_CONFIG.outcomeLabels[result.outcome],
+      "",
+      "Reasons shown:"
+    ];
+    result.reasons.filter(function (r) {
+      return r.kind === "constraint";
+    }).forEach(function (r) {
+      lines.push("- " + r.text);
+    });
+    lines.push("", "My assessment answers:");
+    readTranscript().forEach(function (item) {
+      lines.push(item.question + ": " + item.answer);
+    });
+    lines.push("", "Additional details or questions (optional):", "");
+    return lines.join("\r\n");
+  }
+
   function renderResult(result) {
     var copy = OUTCOME_COPY[result.outcome];
     var label = AIRWARM_TRIAGE_CONFIG.outcomeLabels[result.outcome];
@@ -1532,8 +1561,15 @@ var AIRWARM_TRIAGE_CONFIG = {
 
     if (isAmber) {
       html += '<p class="aw-small">If you believe we have misunderstood your ' +
-        'circumstances, you are welcome to <a href="mailto:hello@airwarm.co.uk">' +
-        'email us</a>.</p>';
+        'circumstances, you are welcome to <a id="aw-amber-email" href="mailto:hello@airwarm.co.uk">' +
+        'email us</a>. This opens a draft containing your answers and the reasons ' +
+        'shown above. You can review, edit or delete anything before sending.</p>' +
+        '<details class="aw-process-expanded"><summary>View or copy the email text</summary>' +
+        '<p class="aw-small">If your email app does not open or the draft is incomplete, ' +
+        'copy the text below into an email to hello@airwarm.co.uk.</p>' +
+        '<label for="aw-amber-email-text">Your assessment email</label>' +
+        '<textarea id="aw-amber-email-text" rows="8" readonly style="width:100%;max-width:100%;box-sizing:border-box"></textarea>' +
+        '</details>';
     }
 
     html += '<p class="aw-small" style="margin-top:24px">This result is an ' +
@@ -1543,11 +1579,14 @@ var AIRWARM_TRIAGE_CONFIG = {
         "judgement, and will explain the reasoning either way.</p>");
 
     /* This sentence is a privacy claim, so it has to track what the page
-       actually does. Unconfigured, or on AMBER where no form is shown,
-       nothing can be transmitted at all. With the form present, the answers
-       are still local until the visitor submits it — which is a different
-       promise, and worth stating exactly. */
-    if (ENQUIRY_ENDPOINT && !isAmber) {
+       actually does. AMBER has no form; the visitor may choose to send an
+       email from their own mail app. With the form present, the answers
+       are still local until the visitor submits it. */
+    if (isAmber) {
+      html += '<p class="aw-small">Your answers have not been sent to Airwarm. ' +
+        "They reach us only if you choose to send the email yourself. " +
+        "Closing this page discards the assessment; your email app may keep any draft you open.</p>";
+    } else if (ENQUIRY_ENDPOINT) {
       html += '<p class="aw-small">Your answers are still on your device. ' +
         "They reach Airwarm only if you fill in the form below and send it. " +
         "Closing this page without sending discards everything.</p>";
@@ -1560,12 +1599,27 @@ var AIRWARM_TRIAGE_CONFIG = {
     html += "</div>";
 
     resultBox.innerHTML = html;
+    if (isAmber) {
+      var draft = buildAmberEmail(result);
+      // Set attributes and textarea value directly; never interpolate input
+      // into HTML. Replace any malformed Unicode from the free-text postcode
+      // field so that encoding cannot prevent the result from rendering.
+      var safeDraft = Array.from(draft).map(function (character) {
+        return character.length === 1 && /[\uD800-\uDFFF]/.test(character)
+          ? "\uFFFD" : character;
+      }).join("");
+      resultBox.querySelector("#aw-amber-email").setAttribute("href",
+        "mailto:hello@airwarm.co.uk?subject=" +
+        encodeURIComponent("Home Energy Assessment - request for clarification") +
+        "&body=" + encodeURIComponent(safeDraft));
+      resultBox.querySelector("#aw-amber-email-text").value = safeDraft;
+    }
     resultBox.classList.remove("aw-hidden");
 
     /* ---- WIRE-UP POINT ------------------------------------------------
-       The ONLY place in the site where contact details are collected or
-       transmitted. Adding a second one makes the privacy policy untrue —
-       extend this instead.
+       The ONLY website form that collects or transmits contact details.
+       The AMBER email draft above is handled by the visitor's own email app,
+       not by this endpoint.
 
        The form renders only when ENQUIRY_ENDPOINT (top of this file) is set;
        unconfigured, the visitor gets the e-mail and telephone route and

@@ -134,9 +134,10 @@
                  THIS FORM STILL SENDS NOTHING. There is no action attribute
                  and no submit button on purpose: the four stages are scored
                  on the visitor's own device. The only thing that transmits is
-                 the separate enquiry form the script builds after the result,
+                 the separate enquiry form the script builds after an eligible result,
                  at the WIRE-UP POINT in /js/assessment.js, and that is
-                 optional and consent-gated.
+                 optional and consent-gated. AMBER visitors can open their own
+                 email draft or copy its contents; the website does not send it.
 
                  DO NOT add, remove or rename anything inside this form
                  without reading /js/assessment.js first. The script finds the
@@ -604,12 +605,12 @@
 
           </div>
 
-          <div class="aw-card"><h2 class="aw-card__title">Before you start</h2><p>21 questions across three stages, followed by your result. You can go back to change an answer.</p><p>This is an initial check. System sizing, radiator changes and the final quote need a survey.</p><details class="aw-process-expanded"><summary>Your answers and privacy</summary><p>Your answers are processed in your browser and are not saved. They reach Airwarm only if you choose to submit the optional review form after an eligible result.</p><p>Google Analytics runs unless you opt out through Cookie settings; it does not receive your assessment answers. <a href="../privacy/">Privacy policy</a>.</p></details></div>
+          <div class="aw-card"><h2 class="aw-card__title">Before you start</h2><p>21 questions across three stages, followed by your result. You can go back to change an answer.</p><p>This is an initial check. System sizing, radiator changes and the final quote need a survey.</p><details class="aw-process-expanded"><summary>Your answers and privacy</summary><p>Your answers are processed in your browser and are not saved by the assessment. They reach Airwarm only if you choose to submit the optional review form after an eligible result, or send an email yourself after a potentially unsuitable result.</p><p>Google Analytics runs unless you opt out through Cookie settings; it does not receive your assessment answers. <a href="../privacy/">Privacy policy</a>.</p></details></div>
         </div>
       </section>
 
       <!-- WHAT THE THREE OUTCOMES MEAN ------------------------------- -->
-      <section class="aw-section aw-section--light"><div class="aw-wrap"><details class="aw-process-expanded"><summary>What do the three results mean?</summary><ul class="aw-ticks" style="margin-top:20px"><li><strong>GREEN — Likely suitable:</strong> positive indicators; you can submit your assessment for a Desktop Review.</li><li><strong>BLUE — Needs a closer look:</strong> some answers need checking; you can submit them for review.</li><li><strong>AMBER — Potentially unsuitable:</strong> significant constraints; your result explains which answers triggered it. There is no submission invitation.</li></ul><p>Results are indicative. A survey and design confirm what your home needs.</p></details></div></section>
+      <section class="aw-section aw-section--light"><div class="aw-wrap"><details class="aw-process-expanded"><summary>What do the three results mean?</summary><ul class="aw-ticks" style="margin-top:20px"><li><strong>GREEN — Likely suitable:</strong> positive indicators; you can submit your assessment for a Desktop Review.</li><li><strong>BLUE — Needs a closer look:</strong> some answers need checking; you can submit them for review.</li><li><strong>AMBER — Potentially unsuitable:</strong> significant constraints; your result explains the main concerns from your answers. There is no Desktop Review form, but you can email us for clarification with an editable copy of your assessment.</li></ul><p>Results are indicative. A survey and design confirm what your home needs.</p></details></div></section>
 
       <!-- FAQS ----------------------------------------------------- -->
 
@@ -723,6 +724,6 @@
   <!-- /FOOTER -->
 
   <!-- The assessment logic. Loaded only on this page. -->
-  <script src="../js/assessment.js?v=20261223-amber-contact"></script>
+  <script src="../js/assessment.js?v=20261223-amber-draft"></script>
 </body>
 </html>
