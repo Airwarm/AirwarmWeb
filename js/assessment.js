@@ -263,10 +263,9 @@ var AIRWARM_TRIAGE_CONFIG = {
       capAt: "potentially",
       kind: "constraint",
       explanation: "You told us the home has very little insulation and no " +
-        "improvement work is planned. The home would lose heat faster than a " +
-        "heat pump could comfortably replace it, and improving the fabric " +
-        "first usually makes a much bigger difference than the choice of " +
-        "heat pump."
+        "improvement work is planned. The home would lose heat quickly, so " +
+        "it may need more heat to stay comfortable. Improving insulation " +
+        "first may make a more efficient heat pump system possible."
     },
     {
       id: "restrictedProperty",
@@ -275,7 +274,7 @@ var AIRWARM_TRIAGE_CONFIG = {
       capAt: "potentially",
       kind: "uncertainty",
       explanation: "You told us the property is listed, in a conservation " +
-        "area or leasehold. None of those rules a heat pump out, but they can " +
+        "area or leasehold. These factors do not automatically rule out a heat pump, but they can " +
         "change what is permitted and where the unit can go, so they need " +
         "checking."
     }
@@ -944,19 +943,18 @@ var AIRWARM_TRIAGE_CONFIG = {
     likely: {
       className: "aw-outcome--likely",
       heading: "Your home shows several positive indicators",
-      body: "Based on your answers, there are no obvious reasons at this " +
-        "stage why a heat pump would not be worth investigating further."
+      body: "Based on your answers, a heat pump looks worth exploring further. " +
+        "A survey and detailed design would confirm what your home needs."
     },
     potentially: {
       className: "aw-outcome--potentially",
       heading: "There are a few things we would want to understand better",
-      body: "Nothing in your answers rules a heat pump out, but some of them " +
-        "leave questions we would want to answer before recommending a " +
-        "survey.",
+      body: "Your answers suggest a heat pump may be worth exploring, but we " +
+        "would like to check a few details before recommending a survey.",
       why: "These are the answers that need a closer look. Where you " +
         "answered &ldquo;Not sure&rdquo;, that is treated as something to " +
         "check, not as a problem with your home.",
-      after: "None of these is a reason to rule out a heat pump. They are " +
+      after: "These points do not automatically rule out a heat pump. They are " +
         "exactly what our Desktop Review investigates."
     },
     notCurrently: {
@@ -1024,7 +1022,7 @@ var AIRWARM_TRIAGE_CONFIG = {
       hint: "The property the assessment was about, if it is not where you live." },
     { id: "enqPostcode", label: "Postcode", type: "text",
       autocomplete: "postal-code", required: true },
-    { id: "enqEmail", label: "E-mail address", type: "email",
+    { id: "enqEmail", label: "Email address", type: "email",
       autocomplete: "email", required: true },
     { id: "enqPhone", label: "Telephone number", type: "tel",
       autocomplete: "tel", required: true,
@@ -1432,8 +1430,8 @@ var AIRWARM_TRIAGE_CONFIG = {
          and is entitled to know it did not arrive, plus a route that works. */
       submitBtn.disabled = false;
       submitBtn.textContent = "Send this to Airwarm";
-      errorEl.innerHTML = "We could not confirm that your enquiry was received, and we would rather tell you " +
-        "than pretend. Please try again, or e-mail " +
+      errorEl.innerHTML = "We could not confirm that your enquiry was received. " +
+        "Please try again, or email " +
         '<a href="mailto:hello@airwarm.co.uk">hello@airwarm.co.uk</a> or ' +
         'call <a href="tel:+441274947197">01274 947 197</a> ' +
         "&mdash; your answers are still on this page.";
@@ -1446,12 +1444,12 @@ var AIRWARM_TRIAGE_CONFIG = {
     sent.className = "aw-enquiry-sent";
     sent.setAttribute("role", "status");
     sent.setAttribute("tabindex", "-1");
-    sent.innerHTML = "<h4>Thank you &mdash; we will take it from here</h4>" +
+    sent.innerHTML = "<h4>Thank you. We have received your assessment.</h4>" +
       "<p>Your assessment is with us. We will review your property alongside " +
       "the answers you have given, and send you a written explanation of " +
-      "what we have found and whether a survey is worth doing. There is " +
-      "nothing else you need to do for now, and no call to sit through " +
-      "&mdash; you decide what happens next.</p>" +
+      "what we have found and whether a survey is worth doing. " +
+      "There is nothing else you need to do for now. We will reply by email first, " +
+      "and you decide what happens next.</p>" +
       /* The reference is shown so someone can quote it if they ring before
          we have replied. It is a label for a conversation, not a lookup
          key — nothing is stored against it. */
@@ -1467,7 +1465,7 @@ var AIRWARM_TRIAGE_CONFIG = {
          April 2027 either: reviews, surveys and design happen now. */
       '<p class="aw-small">Installations begin in April 2027. Desktop ' +
       "Reviews, heat-loss surveys and system design are happening now, so " +
-      "if your home is suitable you can plan and book an installation for " +
+      "if your home is suitable, you can start planning an installation for " +
       "the launch period. Sending this does not book an installation.</p>";
     formEl.parentNode.replaceChild(sent, formEl);
     sent.focus();
