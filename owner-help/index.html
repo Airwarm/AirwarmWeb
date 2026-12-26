@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <!-- Google tag G-LJW60F22LD: loaded once, after analytics consent. -->
+  <script src="/js/analytics-consent.js" defer></script>
+  <!-- ============================================================= -->
+  <!-- HEAD — the only per-page parts are the <title>, the meta       -->
+  <!-- description, the canonical URL and the Open Graph URL/title.   -->
+  <!-- Everything else is identical on every page.                    -->
+  <!-- ============================================================= -->
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Heat Pump Troubleshooting | Airwarm Customer Support</title>
+  <meta name="description" content="A step-by-step guide for existing Airwarm customers to make safe checks and prepare a support report.">
+  <link rel="canonical" href="https://airwarm.co.uk/owner-help/">
+
+  <!-- Open Graph: how the page looks when shared in a message or post. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Airwarm">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Heat Pump Troubleshooting | Airwarm Customer Support">
+  <meta property="og:description" content="A step-by-step guide for existing Airwarm customers to make safe checks and prepare a support report.">
+  <meta property="og:url" content="https://airwarm.co.uk/owner-help/">
+  <!-- Social share image will be added when a final Airwarm share asset is approved. -->
+
+  <!-- Favicon: the Corporate Mark, which is the piece of the identity the
+       brand rules name for the favicon and the loading screen. It keeps its
+       navy tile because a favicon is composited against browser chrome of
+       unknown colour. Source of truth for all brand artwork is assets/brand/,
+       which holds the supplied files exactly as delivered. -->
+  <link rel="icon" href="../assets/airwarm-favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/airwarm-favicon.svg">
+
+  <!-- Montserrat, the fixed brand typeface. This loads from Google; optional Analytics is controlled separately. The CSS names a
+       system-safe fallback stack so the site still reads correctly if the
+       font does not arrive. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap">
+
+  <!-- One stylesheet for the whole site. Colours live at the top of it. -->
+  <link rel="stylesheet" href="../css/airwarm.css?v=20261031-slim">
+<style>.tg-wrap{max-width:780px}.tg-panel,.tg-help{margin-bottom:20px}.tg-wrap [hidden]{display:none!important}.tg-buttons{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.tg-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tg-routes button{width:100%;text-align:left;white-space:normal}.tg-fields{display:grid;gap:14px}.tg-fields label{font-weight:600;display:grid;gap:5px}.tg-fields input,.tg-fields textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #8794a2;border-radius:6px;min-width:0}.tg-fields textarea{resize:vertical}.tg-buttons .aw-btn{white-space:normal;text-align:center}.tg-wrap button:focus-visible,.tg-wrap a:focus-visible,.tg-wrap input:focus-visible,.tg-wrap textarea:focus-visible{outline:3px solid #176a9b;outline-offset:3px}@media(max-width:600px){.tg-routes{grid-template-columns:1fr}.tg-buttons>*{width:100%}}</style>
+</head>
+<body>
+
+  <a class="aw-skip" href="#main">Skip to main content</a>
+
+  <!-- ============================================================= -->
+  <!-- HEADER — keep identical across pages                            -->
+  <!-- If you change anything between here and /HEADER, make the same  -->
+  <!-- change in every index.html file, or the site will look           -->
+  <!-- inconsistent. There is no JavaScript and no hamburger menu: on   -->
+  <!-- small screens the navigation simply wraps onto more lines.       -->
+  <!-- ============================================================= -->
+  <header class="aw-header">
+    <div class="aw-wrap aw-header__inner">
+
+      <!-- Logo lockup: the supplied Corporate Mark (assets/airwarm-mark.svg)
+           plus the wordmark and tagline as live text, so they scale, stay
+           selectable and honour the reader's font size. The 339KB traced
+           hero-horizontal.svg is deliberately not used at this size.
+           Tagline rules are FIXED: ENGINEERED DESIGN blue, SMARTER
+           HEATING amber, GREENER FUTURES green, all three on ONE line,
+           never stacked, no punctuation added. -->
+      <a class="aw-wordmark" href="../" aria-label="Airwarm home">
+        <!-- On phones the Hero Logo replaces the Corporate Mark and the
+             live-text wordmark (which the CSS hides below 768px), so the
+             link carries its own name. <picture> means only one of the
+             two images is ever downloaded. -->
+        <picture>
+          <source media="(max-width: 767px)" srcset="../assets/airwarm-hero-logo.svg">
+          <img class="aw-wordmark__emblem" src="../assets/airwarm-mark.svg" alt="" width="44" height="44">
+        </picture>
+        <span class="aw-wordmark__text">
+        <span class="aw-wordmark__name">AIRWARM</span>
+        <span class="aw-tagline"><span class="design">ENGINEERED DESIGN</span><span class="aw-sep" aria-hidden="true">|</span><span class="heating">SMARTER HEATING</span><span class="aw-sep" aria-hidden="true">|</span><span class="futures">GREENER FUTURES</span></span>
+        </span>
+      </a>
+
+      <!-- The Home Energy Assessment is the principal action on the site,
+           so it gets a button in the header on every page. -->
+      <div class="aw-header__cta">
+        <a class="aw-btn aw-btn--primary" href="../home-energy-assessment/">Check my home</a>
+      </div>
+
+      <nav class="aw-nav" aria-label="Main">
+        <ul class="aw-nav__list">
+          <li><a href="../">Home</a></li>
+          <li><a href="../how-it-works/">How it works</a></li>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../advice/">Advice</a></li>
+          <li><a href="../contact/">Contact</a></li>
+          <!-- Phase 2 navigation, not built yet. Uncomment the matching
+               page first, otherwise this link will 404:
+          <li><a href="../servicing-support/">Servicing &amp; support</a></li>
+          -->
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+  <!-- /HEADER -->
+
+  <main id="main" class="aw-page-compact">
+<nav class="aw-crumbs" aria-label="Breadcrumb"><div class="aw-wrap"><ol><li><a href="../">Home</a></li><li><a href="../contact/">Contact</a></li><li aria-current="page">Troubleshooting</li></ol></div></nav>
+<section class="aw-hero aw-hero-pattern"><div class="aw-wrap"><span class="aw-positioning">Existing customer support</span><h1>Let's get your heating back on track</h1><p class="aw-hero__support">Make a few safe checks and send us a clear description of what is happening. No tools, no technical adjustments.</p></div></section>
+<section class="aw-section"><div class="aw-wrap tg-wrap">
+<div class="aw-card tg-help"><strong>Need help now?</strong> <a href="tel:+441274947197">01274 947 197</a> &bull; <a href="mailto:support@airwarm.co.uk">support@airwarm.co.uk</a> &bull; <a href="../contact/">Contact options</a><p class="aw-small">Existing customers receive a response within 24 hours, not a guaranteed visit within that time. If you have no heating and someone is vulnerable, tell us promptly and arrange safe alternative warmth.</p></div>
+<div class="aw-card tg-panel" id="tg-safety"><h2>First, check it is safe</h2><p>Do you notice smoke, burning smells, sparks, significant leaking water, exposed electrical parts, or another immediate danger?</p><p class="tg-buttons"><button class="aw-btn aw-btn--primary" data-safe="Yes">Yes</button><button class="aw-btn aw-btn--primary" data-safe="No">No</button><button class="aw-btn aw-btn--secondary" data-safe="Not sure">Not sure</button></p></div>
+<div class="aw-card tg-panel" id="tg-stop" hidden><h2 tabindex="-1">Stop here and get help</h2><p>Keep away from the equipment and do not touch wet electrical equipment or open any covers. If there is an immediate danger to life or fire, call 999 from a safe place. Otherwise contact Airwarm promptly. Do not attempt further checks.</p><button class="aw-btn aw-btn--primary" id="tg-stop-review">Prepare a report</button></div>
+<div class="aw-card tg-panel" id="tg-choose" hidden><h2 tabindex="-1">What are you experiencing?</h2><div class="tg-routes" id="tg-routes"></div></div>
+<div class="aw-card tg-panel" id="tg-question" hidden><p id="tg-progress" class="aw-small"></p><h2 tabindex="-1" id="tg-title"></h2><p id="tg-hint"></p><div class="tg-buttons" id="tg-options"></div><p class="tg-buttons"><button class="aw-btn aw-btn--secondary" id="tg-back">Back</button><button class="aw-btn aw-btn--secondary" id="tg-review-now">Skip to report</button></p></div>
+<div class="aw-card tg-panel" id="tg-review" hidden><h2 tabindex="-1">Review your support report</h2><p>All details below are optional. Your answers are recorded in the report. Edit them before sharing if you wish. Nothing is sent from this page.</p>
+<div class="tg-fields"><label>Job reference (from your handover, if known)<input id="tg-ref" type="text" maxlength="80" autocomplete="off"></label><label>Fault code (exactly as displayed)<input id="tg-code" type="text" maxlength="80"></label><label>Pressure gauge reading (include units, if safe to read)<input id="tg-pressure" type="text" maxlength="80"></label><label>Anything else we should know (e.g. when it started)<textarea id="tg-notes" rows="3" maxlength="800"></textarea></label><label>Report to send<textarea id="tg-draft" rows="11"></textarea></label></div>
+<p class="aw-small">Your answers stay in this page until you choose to copy, download or open an email draft. Do not include passwords or sensitive information. Closing or restarting clears the guide. Website analytics settings apply separately.</p>
+<p id="tg-status" role="status" aria-live="polite"><strong>NOT SENT.</strong> Opening a draft does not send an email. You must review and send it yourself.</p>
+<div class="tg-buttons"><a class="aw-btn aw-btn--primary" id="tg-email" href="mailto:support@airwarm.co.uk">Open email draft</a><button class="aw-btn aw-btn--secondary" id="tg-copy">Copy report</button><button class="aw-btn aw-btn--secondary" id="tg-download">Download report</button></div><p><button class="aw-btn aw-btn--secondary" id="tg-restart">Start again</button></p></div>
+<noscript><div class="aw-card"><p>This guide requires JavaScript. You can still <a href="mailto:support@airwarm.co.uk">email support@airwarm.co.uk</a> or call <a href="tel:+441274947197">01274 947 197</a>. Include the symptoms and any fault code as displayed.</p></div></noscript>
+<p class="aw-small">Only make checks you can do safely from your usual controls or a visible gauge. Do not climb, open covers, alter wiring, valves or installer settings. Your own handover guide takes priority. <a href="../advice/common-faults/">Read about common heat pump faults</a>.</p>
+<p class="aw-small">Passiv customers: see the <a href="https://www.passivuk.com/passiv-smart-thermostat/">manufacturer's customer guidance</a> for using the thermostat and programmer without internet access.</p>
+</div></section></main>
+<script src="../js/troubleshooting.js" defer></script>
+
+  <!-- ============================================================= -->
+  <!-- FOOTER — keep identical across pages                            -->
+  <!-- ============================================================= -->
+  <footer class="aw-footer">
+    <div class="aw-wrap">
+      <div class="aw-footer__grid">
+
+        <div>
+          <!-- Footer logo. Same emblem, smaller. -->
+          <span class="aw-wordmark" style="display:inline-flex">
+            <img class="aw-wordmark__emblem" src="../assets/airwarm-mark.svg" alt="" width="34" height="34">
+            <span class="aw-wordmark__text">
+              <span class="aw-wordmark__name">AIRWARM</span>
+              <span class="aw-tagline"><span class="design">ENGINEERED DESIGN</span><span class="aw-sep" aria-hidden="true">|</span><span class="heating">SMARTER HEATING</span><span class="aw-sep" aria-hidden="true">|</span><span class="futures">GREENER FUTURES</span></span>
+            </span>
+          </span>
+          <p class="aw-small" style="margin-top:16px">
+            Air Source Heat Pumps &bull; West Yorkshire
+          </p>
+          <ul>
+            <li><a href="../">airwarm.co.uk</a></li>
+            <li><a href="mailto:hello@airwarm.co.uk">hello@airwarm.co.uk</a></li>
+            <!-- The business line. tel: needs the full international form
+                 with no spaces; the visible text keeps the readable UK
+                 grouping. Change both halves together if it ever moves. -->
+            <li><a href="tel:+441274947197">01274 947 197</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Services</h2>
+          <ul>
+            <li><a href="../air-source-heat-pumps/">Air source heat pumps</a></li>
+            <li><a href="../heat-pump-survey/">Heat pump survey</a></li>
+            <li><a href="../heat-pump-installation/">Heat pump installation</a></li>
+            <li><a href="../how-it-works/">How it works</a></li>
+            <li><a href="../home-energy-assessment/">Home Energy Assessment</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Service areas</h2>
+          <ul>
+            <li><a href="../areas/bradford/">Bradford</a></li>
+            <li><a href="../areas/leeds/">Leeds</a></li>
+            <li><a href="../areas/shipley/">Shipley</a></li>
+          </ul>
+          <h2 style="margin-top:24px">Company</h2>
+          <ul>
+            <li><a href="../about/">About Airwarm</a></li>
+            <li><a href="../advice/">Advice</a></li>
+            <li><a href="../contact/">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="../privacy/">Privacy policy</a></li>
+            <li><a href="../cookies/">Cookie policy</a></li>
+            <li><a href="../terms/">Terms and conditions</a></li>
+            <li><a href="../installation-terms/">Installation terms</a></li>
+            <li><a href="../complaints/">Complaints procedure</a></li>
+            <li><a href="../accessibility/">Accessibility statement</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="aw-footer__base">
+        <p>
+          Airwarm is a new West Yorkshire business. Installations begin in
+          April 2027, but Home Energy Assessments, Desktop Reviews, heat-loss
+          surveys and system design are happening now, so suitable homes can
+          plan and book an installation for the launch period.
+        </p>
+        <!-- STATUTORY COMPANY DISCLOSURE — required by law. Do not remove,
+             move off the footer, or hide it behind a link.
+             The Companies Act 2006 s.82, the Company, Limited Liability
+             Partnership and Business (Names and Trading Disclosures)
+             Regulations 2015 and the Electronic Commerce (EC Directive)
+             Regulations 2002 together require the registered name, the
+             company number, the place of registration and the registered
+             office address to be easily and permanently accessible on the
+             website. The footer appears on every page, which is what makes it
+             permanently accessible. If any of these details change, change
+             them here in every page at the same time. -->
+        <p class="aw-small">
+          AIRWARM LTD is a company registered in England and Wales, company
+          number 17362672. Registered office: 2 Aireview Crescent, Baildon,
+          Shipley, BD17 7LS.
+        </p>
+        <!-- VAT NUMBER GOES HERE if and when Airwarm registers for VAT. Add it
+             as a further sentence in the paragraph above, for example
+             "VAT registration number GB000000000." Do not invent one, and do
+             not display a VAT number before registration is confirmed. -->
+        <!-- SOCIAL LINKS: add only channels that are actively maintained. -->
+        <p>&copy; 2026 Airwarm.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- /FOOTER -->
+
+</body>
+</html>
