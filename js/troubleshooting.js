@@ -14,12 +14,12 @@ const routes={
     ],
     [
       "Check Away or Summer mode",
-      "Use your usual homeowner controls. If Away or Summer mode is unintentionally enabled, switch it off according to your handover guide. Leave installer settings alone.",
+      "On a Passiv Programmer, wake the screen with a button, then press again to enter the normal menu. Scroll with the arrows and choose Away mode or Summer mode using Centre. End any unintended Away period and turn Summer mode off if you want space heating. For other controls use your handover guide; leave service settings alone.",
       "https://passivuk.zendesk.com/hc/en-gb/articles/26108844119185-How-to-use-the-Passiv-Programmer"
     ],
     [
       "Check your room target and schedule",
-      "Set the usual comfortable target temperature above the current room temperature. Make sure your heating schedule calls for warmth now. Give the heat pump time to respond rather than raising the target dramatically.",
+      "If you have the Passiv Thermostat, wake it, then tap a button again to reveal the set temperature. Adjust with the arrows in half-degree steps to your normal comfortable target above the room temperature. Confirm with Centre, or leave it five seconds. Allow the heating time to respond. To return to the schedule afterwards, hold Centre for five seconds, highlight “Resume schedule” and confirm. For other controls follow your handover guide.",
       "https://passivuk.zendesk.com/hc/en-gb/articles/26080817808017-How-to-use-the-Passiv-Thermostat"
     ],
     [
@@ -33,6 +33,7 @@ const routes={
     ]
   ],
   "No hot water": [
+    ["Check Away mode first","If your Passiv Programmer controls hot water, tap to wake it and tap again to enter the menu. Navigate with the arrows and use Centre to open Away mode. If an Away period is active by mistake, end it so heating and hot water can operate normally. For other controls use your handover guide.","https://passivuk.zendesk.com/hc/en-gb/articles/26108844119185-How-to-use-the-Passiv-Programmer"],
     [
       "Check your normal hot-water schedule",
       "Use the hot-water controls shown in your handover guide. Confirm that there is a scheduled heating period and that it is enabled. Some Passiv systems control space heating only, so use the separate hot-water controller if that is how yours was installed.",
@@ -44,7 +45,7 @@ const routes={
     ],
     [
       "Try your usual hot-water boost",
-      "If your system's normal homeowner controls include a hot-water boost and your handover guide confirms its use, select an ordinary one-hour boost if offered, then recheck after the cycle. Do not operate an unfamiliar immersion heater, change safety temperatures, or use Passiv boost if it does not control your cylinder.",
+      "If Passiv is confirmed to control your cylinder, press a Programmer button to wake it, then again to access its menu. Scroll to “Hot water boost” with the arrows and confirm using Centre. Give the boost an hour and recheck carefully. Selecting the same item again ends it early. Other systems: use only the ordinary boost explained in your handover. Never change safety temperatures or use an unfamiliar immersion heater.",
       "https://passivuk.zendesk.com/hc/en-gb/articles/26108844119185-How-to-use-the-Passiv-Programmer"
     ],
     [
