@@ -42,7 +42,16 @@
 
   <!-- One stylesheet for the whole site. Colours live at the top of it. -->
   <link rel="stylesheet" href="../css/airwarm.css?v=20261031-slim">
-<style>.tg-wrap{max-width:780px}.tg-panel,.tg-help{margin-bottom:20px}.tg-wrap [hidden]{display:none!important}.tg-buttons{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.tg-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tg-routes button{width:100%;text-align:left;white-space:normal}.tg-fields{display:grid;gap:14px}.tg-fields label{font-weight:600;display:grid;gap:5px}.tg-fields input,.tg-fields textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #8794a2;border-radius:6px;min-width:0}.tg-fields textarea{resize:vertical}.tg-buttons .aw-btn{white-space:normal;text-align:center}.tg-wrap button:focus-visible,.tg-wrap a:focus-visible,.tg-wrap input:focus-visible,.tg-wrap textarea:focus-visible{outline:3px solid #176a9b;outline-offset:3px}@media(max-width:600px){.tg-routes{grid-template-columns:1fr}.tg-buttons>*{width:100%}}.tg-wizard-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}.tg-wizard-nav p{margin:0}.tg-wizard-nav .aw-btn{white-space:normal}</style>
+<style>.tg-wrap{max-width:780px}.tg-panel,.tg-help{margin-bottom:20px}.tg-wrap [hidden]{display:none!important}.tg-buttons{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.tg-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tg-routes button{width:100%;text-align:left;white-space:normal}.tg-fields{display:grid;gap:14px}.tg-fields label{font-weight:600;display:grid;gap:5px}.tg-fields input,.tg-fields textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #8794a2;border-radius:6px;min-width:0}.tg-fields textarea{resize:vertical}.tg-buttons .aw-btn{white-space:normal;text-align:center}.tg-wrap button:focus-visible,.tg-wrap a:focus-visible,.tg-wrap input:focus-visible,.tg-wrap textarea:focus-visible{outline:3px solid #176a9b;outline-offset:3px}@media(max-width:600px){.tg-routes{grid-template-columns:1fr}.tg-buttons>*{width:100%}}.tg-wizard-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}.tg-wizard-nav p{margin:0}.tg-wizard-nav .aw-btn{white-space:normal}
+/* The global secondary button is white-on-navy. This guide uses white cards.
+   Override the secondary style locally, including JS-generated answer buttons
+   and their selected, hover, pressed and focus states; no shared CSS changes. */
+.tg-wrap .aw-btn--secondary{background:#fff!important;color:#041126!important;border-color:#041126!important;box-shadow:none!important;opacity:1!important;min-height:48px}
+.tg-wrap .aw-btn--secondary:hover,.tg-wrap .aw-btn--secondary:active,.tg-wrap .aw-btn--secondary:focus-visible,.tg-wrap .aw-btn--secondary[aria-pressed="true"]{background:#e8f4fa!important;color:#041126!important;border-color:#005b91!important}
+.tg-wrap #tg-options .aw-btn{min-height:52px}
+.tg-wrap #tg-options .aw-btn[aria-pressed="true"]{box-shadow:0 0 0 2px #005b91!important}
+@media(max-width:600px){.tg-wrap #tg-options{display:grid;grid-template-columns:1fr;gap:12px}.tg-wrap #tg-options .aw-btn{width:100%;margin:0}}
+</style>
 </head>
 <body>
 
